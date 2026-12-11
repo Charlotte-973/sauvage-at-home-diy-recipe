@@ -25,6 +25,8 @@ def main() -> None:
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(RECIPE)
     os.chmod(path, 0o644)
+    if os.path.getsize(path) == 0:
+        raise SystemExit("entry.txt is empty")
 
 
 if __name__ == "__main__":
